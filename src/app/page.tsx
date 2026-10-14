@@ -199,12 +199,12 @@ export default function HomePage() {
               <div className="absolute -inset-8 rounded-full bg-hm-red/15 blur-3xl" />
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10">
                 <Image
-                  src="/images/technician-lifestyle.jpg"
-                  alt="HVAC technician checking an air conditioner at a Southern California home"
-                  width={900}
-                  height={720}
+                  src="/images/about/andy-crossed-wide-upright.jpg"
+                  alt="Andy in front of the How Much? van, arms crossed"
+                  width={2200}
+                  height={1584}
                   sizes="(max-width:1024px) 100vw, 50vw"
-                  className="h-[380px] w-full object-cover md:h-[440px]"
+                  className="h-[380px] w-full object-cover object-[center_35%] md:h-[440px]"
                 />
               </div>
               <div className="absolute -bottom-4 -right-2 rounded-2xl border border-white/10 bg-hm-charcoal/95 px-5 py-4 shadow-xl backdrop-blur md:right-6">

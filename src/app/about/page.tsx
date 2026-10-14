@@ -39,11 +39,12 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div className="relative h-80 overflow-hidden rounded-3xl md:h-[28rem]">
               <Image
-                src="https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=1400&q=80"
-                alt="Andy and the How Much? family"
+                src="/images/about/family-upright.jpg"
+                alt="Andy and his family in front of the How Much? van"
                 fill
-                sizes="50vw"
-                className="object-cover"
+                sizes="(max-width:1024px) 100vw, 50vw"
+                className="object-cover object-[center_30%]"
+                priority
               />
             </div>
             <div>
@@ -74,6 +75,38 @@ export default function AboutPage() {
                   Work with us
                 </Button>
               </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="dark">
+        <Container>
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl">
+              <Image
+                src="/images/about/couple-upright.jpg"
+                alt="Andy and his wife in front of the How Much? van"
+                fill
+                sizes="(max-width:1024px) 100vw, 45vw"
+                className="object-cover object-[center_20%]"
+              />
+            </div>
+            <div>
+              <Eyebrow className="text-hm-red">Partners at home</Eyebrow>
+              <Heading as="h2" className="mt-3 text-white">
+                Decisions Get Made The Way A Household Makes Them
+              </Heading>
+              <p className="mt-4 text-lg leading-relaxed text-white/75">
+                A new system is a household decision. Andy treats it that way. He will walk the
+                options with whoever needs to hear them — the person who pays the bill, the person
+                who lives with the thermostat, or both of you on the phone together.
+              </p>
+              <p className="mt-4 leading-relaxed text-white/70">
+                That is also how this company runs. Andy and his wife built How Much? so the
+                answer to “how much?” is something a family can live with, not a number designed
+                to close before you have time to think.
+              </p>
             </div>
           </div>
         </Container>

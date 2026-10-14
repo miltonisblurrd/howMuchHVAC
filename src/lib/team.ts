@@ -23,8 +23,7 @@ export const team: TeamMember[] = [
       "He?s a husband and dad first. That shows up on job sites: respect for your home, honesty with your budget, and options you can actually understand.",
       "When he?s not diagnosing a stubborn condenser, he?s with his kids ? and yeah, he?s happy for you to see the family side of the brand. It?s who we are.",
     ],
-    image:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/about/andy-pockets-upright.jpg",
     specialties: ["Diagnostics", "System design", "Second opinions", "Customer education"],
     yearsWithCompany: 15,
     funFact: "Will happily talk heat pumps at a barbecue.",
