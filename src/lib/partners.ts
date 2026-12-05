@@ -7,10 +7,10 @@ export type Partner = {
 
 export const partners: Partner[] = [
   {
-    name: "Mitsubishi Electric",
+    name: "ACiQ",
     category: "Ductless & High-Efficiency Systems",
-    blurb: "Industry-leading mini-splits and comfort solutions.",
-    logo: "/partners/Mitsubishi_Electric.png",
+    blurb: "Official partner for inverter mini-splits and high-efficiency comfort systems.",
+    logo: "/partners/ACiQ.png",
   },
   {
     name: "Carrier",

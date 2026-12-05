@@ -8,7 +8,7 @@ import { partners } from "@/lib/partners";
 export const metadata: Metadata = {
   title: "Partners",
   description:
-    "How Much? partners with trusted HVAC brands including Mitsubishi Electric, Carrier, York, Goodman, Honeywell, and Google Nest.",
+    "How Much? partners with trusted HVAC brands including ACiQ, Carrier, York, Goodman, Honeywell, and Google Nest.",
 };
 
 export default function PartnersPage() {
