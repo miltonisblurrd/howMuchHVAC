@@ -49,7 +49,7 @@ export function ProductJumpBar() {
   }, [active]);
 
   return (
-    <div className="sticky top-16 z-40 border-b border-hm-line bg-white/95 backdrop-blur md:top-20">
+    <div className="sticky top-16 z-40 border-b border-hm-line bg-[#f4f5f8]">
       <Container className="relative">
         <div ref={rowRef} className="relative flex gap-6 overflow-x-auto py-3 text-sm font-semibold">
           {links.map((link) => (

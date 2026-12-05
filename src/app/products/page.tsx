@@ -7,9 +7,9 @@ import { Container, Eyebrow, Heading, Section } from "@/components/ui/Section";
 import { categoryPath, productCategories, productPath, productsInCategory } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Mr. Cool Products",
+  title: "ACiQ Products",
   description:
-    "Shop Mr. Cool heating and cooling equipment through How Much?. Mini-splits, central systems, thermostats, and more, with a quote or an install from Andy.",
+    "Shop ACiQ heating and cooling equipment through How Much?. Mini-splits, central systems, thermostats, and more, with a quote or an install from Andy.",
 };
 
 export default function ProductsPage() {
@@ -19,7 +19,7 @@ export default function ProductsPage() {
         <Container>
           <Eyebrow className="text-hm-red">Products</Eyebrow>
           <Heading as="h1" className="mt-3 text-white">
-            Mr. Cool equipment, through How Much?
+            ACiQ equipment, through How Much?
           </Heading>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-white/75">
             The same product families Andy is authorized to sell. Pick a system, build the

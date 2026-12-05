@@ -29,7 +29,17 @@ const STEP_COUNT = 5;
 const SIZES = [1000, 1250, 1500, 1750, 2000, 2500, 3000, 3500];
 const review = reviews[0];
 
-export function BookingWizard() {
+export function BookingWizard({
+  embedded = false,
+  productName,
+  sourcePath = "/booking",
+  sourceLabel = "Quote builder",
+}: {
+  embedded?: boolean;
+  productName?: string;
+  sourcePath?: string;
+  sourceLabel?: string;
+} = {}) {
   const router = useRouter();
   const guard = useFormGuard();
   const [step, setStep] = useState(0);
@@ -154,6 +164,7 @@ export function BookingWizard() {
       home.propertyType,
     ].filter(Boolean);
     const lines = [
+      productName ? `Product: ${productName}` : null,
       `Address: ${home.address}`,
       `Home: ${facts.join(" · ") || "not found in records"}${home.found ? "" : " (customer estimate)"}`,
       `Recommended: ${describeSystem(system)} · ${system.cabinet} cabinet`,
@@ -171,10 +182,12 @@ export function BookingWizard() {
           email: info.email,
           phone: info.phone,
           city: [home.city, home.zip].filter(Boolean).join(" ") || null,
-          service: `Quote · ${describeSystem(system)}`,
+          service: productName
+            ? `Quote · ${productName} · ${describeSystem(system)}`
+            : `Quote · ${describeSystem(system)}`,
           message: lines.join("\n"),
-          sourcePath: "/booking",
-          sourceLabel: "Quote builder",
+          sourcePath,
+          sourceLabel,
           ...guard.payload(),
         }),
       });
@@ -234,33 +247,51 @@ export function BookingWizard() {
   ][step];
 
   return (
-    <div className="min-h-screen bg-hm-charcoal text-white">
+    <div
+      id={embedded ? "quote" : undefined}
+      className={cn("bg-hm-charcoal text-white", embedded ? "scroll-mt-28" : "min-h-screen")}
+    >
       <HoneypotField inputRef={guard.honeypotRef} />
-      <header className="mx-auto max-w-6xl px-4 pt-4 md:px-6">
-        <div className="flex items-center justify-between rounded-2xl bg-black/30 px-4 py-2.5">
-          <Logo height={40} />
-          <a
-            href={site.phones.direct.href}
-            className="rounded-full border border-white/40 px-4 py-1.5 text-sm font-semibold hover:bg-white/10"
-          >
-            Have questions? <span className="hidden sm:inline">{site.phones.direct.display}</span>
-          </a>
-        </div>
-      </header>
-
-      <main className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-10 md:px-6 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-16 lg:pt-16">
-        <section className="flex gap-6 lg:gap-10">
-          <Timeline step={step} />
-          <div className="min-w-0">
-            <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight md:text-7xl">
-              {copy.title}
-            </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{copy.body}</p>
-            {review && <Review quote={review} className="mt-8 hidden max-w-lg lg:block" />}
+      {!embedded && (
+        <header className="mx-auto max-w-6xl px-4 pt-4 md:px-6">
+          <div className="flex items-center justify-between rounded-2xl bg-black/30 px-4 py-2.5">
+            <Logo height={40} />
+            <a
+              href={site.phones.direct.href}
+              className="rounded-full border border-white/40 px-4 py-1.5 text-sm font-semibold hover:bg-white/10"
+            >
+              Have questions? <span className="hidden sm:inline">{site.phones.direct.display}</span>
+            </a>
           </div>
-        </section>
+        </header>
+      )}
 
-        <Timeline step={step} layout="horizontal" className="lg:hidden" />
+      <main
+        className={cn(
+          "mx-auto grid gap-10 px-4 pb-16 md:px-6",
+          embedded
+            ? "max-w-[520px] py-16"
+            : "max-w-6xl pt-10 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-16 lg:pt-16",
+        )}
+      >
+        {embedded && (
+          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Get a quote</h2>
+        )}
+
+        {!embedded && (
+          <section className="flex gap-6 lg:gap-10">
+            <Timeline step={step} />
+            <div className="min-w-0">
+              <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight md:text-7xl">
+                {copy.title}
+              </h1>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{copy.body}</p>
+              {review && <Review quote={review} className="mt-8 hidden max-w-lg lg:block" />}
+            </div>
+          </section>
+        )}
+
+        <Timeline step={step} layout="horizontal" className={embedded ? undefined : "lg:hidden"} />
 
         <section className="self-start rounded-3xl bg-white p-6 text-hm-charcoal shadow-xl md:p-8">
           {step > 0 && (
@@ -301,7 +332,7 @@ export function BookingWizard() {
                 <div className="relative flex-1">
                   <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-hm-muted" />
                   <input
-                    autoFocus
+                    autoFocus={!embedded}
                     autoComplete="street-address"
                     role="combobox"
                     aria-expanded={suggestions.length > 0}
@@ -575,7 +606,7 @@ export function BookingWizard() {
           {error && <p className="mt-4 text-sm text-hm-red">{error}</p>}
         </section>
 
-        {review && <Review quote={review} className="lg:hidden" />}
+        {review && <Review quote={review} className={embedded ? undefined : "lg:hidden"} />}
       </main>
     </div>
   );

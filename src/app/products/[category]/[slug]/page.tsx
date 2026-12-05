@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { BookingWizard } from "@/components/forms/BookingWizard";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { ProductQuoteForm } from "@/components/products/ProductQuoteForm";
 import { ProductJumpBar } from "@/components/products/ProductJumpBar";
 import { Container, Eyebrow, Section } from "@/components/ui/Section";
 import { getProductDetail, getProductStory } from "@/lib/product-details";
@@ -245,13 +245,12 @@ export default async function ProductPage({
         </Section>
       ) : null}
 
-      <Section tone="dark">
-        <Container>
-          <div id="buy">
-            <ProductQuoteForm productName={product.name} sizes={detail.sizes} />
-          </div>
-        </Container>
-      </Section>
+      <BookingWizard
+        embedded
+        productName={product.name}
+        sourcePath={productPath(product)}
+        sourceLabel={`${product.name} page`}
+      />
     </SiteShell>
   );
 }

@@ -252,7 +252,7 @@ export function NavMegaMenu({ dark, shellRef, trailingLinks }: NavMegaMenuProps)
                 Shop Equipment
               </p>
               <p className="mt-1 font-display text-lg font-bold text-hm-charcoal">
-                How Much? is an official Mr. Cool vendor.
+                How Much? is an official ACiQ partner.
               </p>
             </div>
             <Link
